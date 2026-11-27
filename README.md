@@ -42,7 +42,7 @@ O comando acima:
 2. Compila cada arquivo `.c` em objetos (`*.o`).
 3. Liga os objetos e gera o executável **biblioteca.exe**.
 
-> **Dica:** Caso o `make` não esteja disponível, você pode compilar manualmente:
+Caso o `make` não esteja disponível, você pode compilar manualmente:
 ```bash
 gcc -Wall -Wextra -std=c11 -Iinclude src/*.c -o biblioteca.exe
 ```
