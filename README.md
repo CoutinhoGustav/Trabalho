@@ -1,5 +1,9 @@
 # Biblioteca - Sistema de Gerenciamento de Biblioteca
 
+##Nome dos integrantes do grupo
+Gustavo de Assis Coutinho
+Thiago Vieira da Silva
+
 ## Visão Geral
 Este projeto implementa, em **C**, um sistema de gerenciamento de biblioteca para a disciplina Programação de Computadores I.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
 
