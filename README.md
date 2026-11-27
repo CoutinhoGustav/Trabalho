@@ -1,6 +1,6 @@
 # Biblioteca - Sistema de Gerenciamento de Biblioteca
 
-##Nome dos integrantes do grupo
+## Nome dos integrantes do grupo
 Gustavo de Assis Coutinho
 Thiago Vieira da Silva
 
