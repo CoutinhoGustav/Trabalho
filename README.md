@@ -1,7 +1,7 @@
 # Biblioteca - Sistema de Gerenciamento de Biblioteca
 
 ## Visão Geral
-Este projeto implementa, em **C**, um sistema de gerenciamento de biblioteca para a disciplina *Programação de Computadores I*.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
+Este projeto implementa, em **C**, um sistema de gerenciamento de biblioteca para a disciplina Programação de Computadores I.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
 
 ## Estrutura de Pastas
 ```
@@ -78,10 +78,3 @@ O repositório já contém um arquivo de exemplo com 5 registros:
 5|Clean Code|Robert C. Martin|2008|Programação
 ```
 Ele será lido automaticamente na primeira execução.
-
-## Próximos Passos (opcionais)
-- Implementar salvamento/leitura **binária** (`livros.dat`).
-- Gerar relatórios avançados (quantidade por categoria, livro mais antigo/recente, etc.).
-- Exportar em CSV.
-- Adicionar testes automatizados.
-- Melhorar a validação de entrada e tratamento de erros.
