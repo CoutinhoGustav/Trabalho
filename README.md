@@ -5,7 +5,7 @@
 - Thiago Vieira da Silva
 
 ## Visão Geral
-Este projeto implementa, em **C**, um sistema de gerenciamento de biblioteca para a disciplina Programação de Computadores I.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
+Este projeto é um pequeno sistema de gerenciamento de biblioteca em C para a disciplina Programação de Computadores I.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
 
 ## Estrutura de Pastas
 ```
