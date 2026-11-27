@@ -12,11 +12,7 @@
 
 #include <stdio.h>
 
-/*
- * clear_input_buffer()
- * --------------------
- * Remove caracteres pendentes no stdin (usado após fgets ou getchar)
- */
+
 void clear_input_buffer(void);
 
 void press_any_key_to_continue(void);
