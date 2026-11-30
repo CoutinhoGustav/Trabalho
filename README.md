@@ -2,7 +2,7 @@
 
 ## Nome dos integrantes do grupo
 - Gustavo de Assis Coutinho
-- Thiago Vieira da Silva
+- Tiago Vieira da Silva
 
 ## Visão Geral
 Este projeto é um pequeno sistema de gerenciamento de biblioteca em C para a disciplina Programação de Computadores I.  Ele permite cadastrar, listar, buscar, remover e salvar livros utilizando um vetor dinâmico (`malloc`/`realloc`) e arquivos de texto.
