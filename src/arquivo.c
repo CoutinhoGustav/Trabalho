@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+//texto
 // Salva os livros em formato texto: um livro por linha, campos separados por '|'
 int salvar_dados_texto(const VetorLivros *v, const char *nome_arquivo) {
     FILE *fp = fopen(nome_arquivo, "w");
@@ -55,3 +56,50 @@ int carregar_dados_texto(VetorLivros *v, const char *nome_arquivo) {
     fclose(fp);
     return 1;
 }
+
+
+//binario
+// Salva os livros em formato binario
+int salvar_dados_binario(const VetorLivros *v, const char *nome_arquivo){
+    FILE *fp = fopen(nome_arquivo, "wb");
+    if (!fp) {
+        perror("Erro ao abrir arquivo para escrita");
+        return 0;
+    }
+    fwrite(&v->tamanho, sizeof(int), 1, fp);
+    if(v->tamanho>0){
+        fwrite(v->dados, sizeof(Livro), v->tamanho, fp);
+    }
+    fclose(fp);
+    return 1;
+}
+
+// Carrega livros a partir de arquivo binario.
+int carregar_dados_binario(VetorLivros *v, const char *nome_arquivo){
+    FILE *fp = fopen(nome_arquivo, "rb");
+    if (!fp) {
+        // arquivo pode não existir ainda, não é erro fatal
+        return 0;
+    }
+    int qtd = 0;
+    fread(&qtd, sizeof(int), 1, fp);
+    if(qtd <= 0){
+        fclose(fp);
+        return 0;
+    }
+    int i;
+    for(i=0; i<qtd; i++){
+        Livro l;
+        if(fread(&l, sizeof(Livro), 1, fp)!=1){
+            fclose(fp);
+            return 0;
+        }
+        vetor_adicionar(v, &l);
+    }
+
+    fclose(fp);
+    return 1;
+}
+    
+
+
