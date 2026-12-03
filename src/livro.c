@@ -14,9 +14,4 @@ void imprimir_livro(const Livro *l) {
          l->id, l->titulo, l->autor, l->ano, l->categoria);
 }
 
-// Placeholder: verificar se ID já existe (implementação futura)
-int validar_id_unico(int id) {
-  // Esta função será implementada posteriormente, retornando 1 se o ID for
-  // único.
-  return 1;
-}
+
