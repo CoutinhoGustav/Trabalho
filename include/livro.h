@@ -27,8 +27,6 @@ typedef struct {
 // Funções de manipulação de Livro (esqueleto)
 /* Imprime na tela todos os campos de um livro */
 void imprimir_livro(const Livro *l);
-/* Verifica se o ID informado já está presente no vetor (implementado no futuro) */
-int validar_id_unico(int id);
 void imprimir_cabecalho(void);
 
 #endif // LIVRO_H
