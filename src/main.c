@@ -197,12 +197,18 @@ static void carregar_dados(VetorLivros *v){
       if(carregar_dados_texto(v, "livros.txt")==1){
         printf("Sucesso!\n");
       }
+      else{
+        printf("Falha!\n");
+      }
       }
       else if (resp == '2'){
         vetor_destruir(v);
         vetor_inicializar(v);
         if(carregar_dados_binario(v, "livros.dat")==1){
           printf("Sucesso!\n");
+        }
+        else{
+        printf("Falha!\n");
         }
       }
       else{
@@ -253,6 +259,9 @@ int main(void) {
     case '6':
       if (salvar_dados_binario(&biblioteca, "livros.dat")==1){
          printf("Sucesso!\n");
+      }
+      else{
+        printf("Falha!\n");
       }
       press_any_key_to_continue();
       break;
