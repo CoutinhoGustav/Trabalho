@@ -118,7 +118,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (arrumador_texto(v->dados[i].titulo, termo) == 1) {
+      if (comparador_texto(v->dados[i].titulo, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;
@@ -130,7 +130,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (arrumador_texto(v->dados[i].autor, termo) == 1) {
+      if (comparador_texto(v->dados[i].autor, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;
@@ -142,7 +142,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (arrumador_texto(v->dados[i].categoria, termo) == 1) {
+      if (comparador_texto(v->dados[i].categoria, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;

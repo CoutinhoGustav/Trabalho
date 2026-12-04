@@ -32,7 +32,7 @@ void read_line(char *buffer, int size) {
   }
 }
 
-int arrumador_texto(const char *text, const char *termo){
+int comparador_texto(const char *text, const char *termo){
   char min_text[256], min_termo[256];
   int i;
   for(i=0; text[i]!='\0' && i < 255; i++){
