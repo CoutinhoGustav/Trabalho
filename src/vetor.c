@@ -87,3 +87,62 @@ void vetor_ordenar_por_titulo(VetorLivros *v) {
 void vetor_ordenar_por_ano(VetorLivros *v) {
     qsort(v->dados, v->tamanho, sizeof(Livro), comp_por_ano);
 }
+
+void vetor_relatorio(const VetorLivros *v){
+    if (v->tamanho <=0){
+        printf("Não há livros registrados\n");
+        return;
+    }
+    printf("Selecione qual opção deseja:\n1-Quantidade total de livros. 2-Quantidade por categoria. 3-Livro mais antigo e mais recente.\n-Qualquer outra opção levara ao menu inicial-\n");
+    int opcao;
+    scanf("%d", &opcao);
+    clear_input_buffer();
+    switch(opcao){
+        case 1:{
+            printf("Total de livros: %d\n", v->tamanho);
+        break;
+        }
+        case 2:{
+            int i;
+            for(i =0; i< v->tamanho; i++){
+                int contei =0, j;
+                for(j = 0; j<i; j++){
+                    if(strcmp(v->dados[j].categoria, v->dados[i].categoria) == 0){
+                        contei = 1;
+                        break;
+                    }
+                }
+                if (contei == 1){
+                    continue;
+                }
+                int k, contagem = 0;
+                for(k = 0; k < v->tamanho; k++){
+                    if(strcmp(v->dados[k].categoria, v->dados[i].categoria) == 0)
+                        contagem++;
+                }
+                printf("Categoria %s, com %d\n", v->dados[i].categoria, contagem);
+            }
+
+        break;
+        }
+
+        case 3:{
+            int livro_antigo = 0, livro_recente = 0, i;
+            for(i=0; i<v->tamanho; i++){
+                if(v->dados[i].ano < v->dados[livro_antigo].ano){
+                    livro_antigo = i;
+                }
+                if(v->dados[i].ano > v->dados[livro_recente].ano){
+                    livro_recente = i;
+                }
+            }
+            printf("Livro mais antigo é %s (%d)\n", v->dados[livro_antigo].titulo, v->dados[livro_antigo].ano);
+            printf("Livro mais novo é %s (%d)\n", v->dados[livro_recente].titulo, v->dados[livro_recente].ano); 
+        break;
+        }
+
+        default:
+            return;
+    }
+    return;
+}
