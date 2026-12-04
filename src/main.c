@@ -215,7 +215,10 @@ int main(void) {
     printf("8. Gerar relatórios\n");
     printf("9. Sair\n");
     printf("Escolha uma opcao: ");
-    char escolha = getchar();
+    int escolha = getchar();
+    if (escolha == EOF) {
+      break;
+    }
     clear_input_buffer();
     switch (escolha) {
     case '1':
