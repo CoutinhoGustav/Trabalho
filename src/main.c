@@ -59,6 +59,11 @@ static void listar_livros(const VetorLivros *v) {
         // Criar cópia temporária para não mudar a ordem original
         VetorLivros copia = *v;
         copia.dados = malloc(v->tamanho * sizeof(Livro));
+        if (!copia.dados) {
+          printf("Erro ao alocar memoria.\n");
+          press_any_key_to_continue();
+          return;
+        }
         memcpy(copia.dados, v->dados, v->tamanho * sizeof(Livro));
         copia.capacidade = v->tamanho;
         vetor_ordenar_por_titulo(&copia);
@@ -71,6 +76,11 @@ static void listar_livros(const VetorLivros *v) {
     } else if (opt == 'b' || opt == 'B') {
         VetorLivros copia = *v;
         copia.dados = malloc(v->tamanho * sizeof(Livro));
+        if (!copia.dados) {
+          printf("Erro ao alocar memoria.\n");
+          press_any_key_to_continue();
+          return;
+        }
         memcpy(copia.dados, v->dados, v->tamanho * sizeof(Livro));
         copia.capacidade = v->tamanho;
         vetor_ordenar_por_ano(&copia);
