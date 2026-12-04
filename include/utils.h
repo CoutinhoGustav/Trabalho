@@ -19,6 +19,6 @@ void press_any_key_to_continue(void);
 
 void read_line(char *buffer, int size);
 
-int contem_texto_ci(const char *text, const char *termo);
+int arrumador_texto(const char *text, const char *termo);
 
 #endif // UTILS_H

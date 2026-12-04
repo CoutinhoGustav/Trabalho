@@ -39,7 +39,7 @@ int arrumador_texto(const char *text, const char *termo){
     min_text[i] = (char)tolower((unsigned char)text[i]);
   }
   min_text[i] = '\0';
-  for(i=0; text[i]!='\0' && i < 255; i++){
+  for(i=0; termo[i]!='\0' && i < 255; i++){
     min_termo[i] = (char)tolower((unsigned char)termo[i]);
   }
   min_termo[i] = '\0';
