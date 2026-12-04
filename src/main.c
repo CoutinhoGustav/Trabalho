@@ -224,9 +224,9 @@ int main(void) {
     printf("3. Buscar livros\n");
     printf("4. Remover livro por ID\n");
     printf("5. Salvar dados em arquivo texto (livros.txt)\n");
-    printf("6. Salvar dados em arquivo binário (livros.dat)\n");
+    printf("6. Salvar dados em arquivo binario (livros.dat)\n");
     printf("7. Carregar dados de arquivo\n");
-    printf("8. Gerar relatórios\n");
+    printf("8. Gerar relatorios\n");
     printf("9. Sair\n");
     printf("Escolha uma opcao: ");
     int escolha = getchar();
