@@ -40,4 +40,6 @@ void vetor_ordenar_por_titulo(VetorLivros *v);
 /* Ordena o vetor de livros por ano (crescente) */
 void vetor_ordenar_por_ano(VetorLivros *v);
 
+void vetor_relatorio(const VetorLivros *v);
+
 #endif // VETOR_H

@@ -59,6 +59,11 @@ static void listar_livros(const VetorLivros *v) {
         // Criar cópia temporária para não mudar a ordem original
         VetorLivros copia = *v;
         copia.dados = malloc(v->tamanho * sizeof(Livro));
+        if (!copia.dados) {
+          printf("Erro ao alocar memoria.\n");
+          press_any_key_to_continue();
+          return;
+        }
         memcpy(copia.dados, v->dados, v->tamanho * sizeof(Livro));
         copia.capacidade = v->tamanho;
         vetor_ordenar_por_titulo(&copia);
@@ -71,6 +76,11 @@ static void listar_livros(const VetorLivros *v) {
     } else if (opt == 'b' || opt == 'B') {
         VetorLivros copia = *v;
         copia.dados = malloc(v->tamanho * sizeof(Livro));
+        if (!copia.dados) {
+          printf("Erro ao alocar memoria.\n");
+          press_any_key_to_continue();
+          return;
+        }
         memcpy(copia.dados, v->dados, v->tamanho * sizeof(Livro));
         copia.capacidade = v->tamanho;
         vetor_ordenar_por_ano(&copia);
@@ -108,7 +118,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (strstr(v->dados[i].titulo, termo)) {
+      if (comparador_texto(v->dados[i].titulo, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;
@@ -120,7 +130,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (strstr(v->dados[i].autor, termo)) {
+      if (comparador_texto(v->dados[i].autor, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;
@@ -132,7 +142,7 @@ static void buscar_livros(const VetorLivros *v) {
     read_line(termo, sizeof(termo));
     imprimir_cabecalho();
     for (int i = 0; i < v->tamanho; ++i) {
-      if (strstr(v->dados[i].categoria, termo)) {
+      if (comparador_texto(v->dados[i].categoria, termo) == 1) {
         imprimir_livro(&v->dados[i]);
         printf("------------------------\n");
         encontrado = 1;
@@ -177,6 +187,35 @@ static void salvar_dados(const VetorLivros *v) {
   press_any_key_to_continue();
 }
 
+static void carregar_dados(VetorLivros *v){
+  printf("Deseja carregar do arquivo .txt(1) ou .dat(2)?\n");
+      char resp = getchar();
+      clear_input_buffer();
+      if (resp == '1') {
+        vetor_destruir(v);
+        vetor_inicializar(v);
+      if(carregar_dados_texto(v, "livros.txt")==1){
+        printf("Sucesso!\n");
+      }
+      else{
+        printf("Falha!\n");
+      }
+      }
+      else if (resp == '2'){
+        vetor_destruir(v);
+        vetor_inicializar(v);
+        if(carregar_dados_binario(v, "livros.dat")==1){
+          printf("Sucesso!\n");
+        }
+        else{
+        printf("Falha!\n");
+        }
+      }
+      else{
+        printf("Opção digitada inválida\n");
+      }
+      press_any_key_to_continue();
+}
 int main(void) {
   VetorLivros biblioteca;
   vetor_inicializar(&biblioteca);
@@ -191,9 +230,15 @@ int main(void) {
     printf("3. Buscar livros\n");
     printf("4. Remover livro por ID\n");
     printf("5. Salvar dados em arquivo texto (livros.txt)\n");
-    printf("6. Sair\n");
+    printf("6. Salvar dados em arquivo binario (livros.dat)\n");
+    printf("7. Carregar dados de arquivo\n");
+    printf("8. Gerar relatorios\n");
+    printf("9. Sair\n");
     printf("Escolha uma opcao: ");
-    char escolha = getchar();
+    int escolha = getchar();
+    if (escolha == EOF) {
+      break;
+    }
     clear_input_buffer();
     switch (escolha) {
     case '1':
@@ -212,6 +257,23 @@ int main(void) {
       salvar_dados(&biblioteca);
       break;
     case '6':
+      if (salvar_dados_binario(&biblioteca, "livros.dat")==1){
+         printf("Sucesso!\n");
+      }
+      else{
+        printf("Falha!\n");
+      }
+      press_any_key_to_continue();
+      break;
+    case '7':{
+      carregar_dados(&biblioteca);
+      break;
+    }
+    case '8':
+      vetor_relatorio(&biblioteca);
+      press_any_key_to_continue();
+      break;
+    case '9':
       printf("Deseja salvar antes de sair? (s/n): ");
       char resp = getchar();
       clear_input_buffer();

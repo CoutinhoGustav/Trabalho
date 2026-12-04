@@ -7,6 +7,7 @@
 #include "utils.h"
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 void clear_input_buffer(void) {
   int c;
@@ -29,4 +30,21 @@ void read_line(char *buffer, int size) {
       clear_input_buffer();
     }
   }
+}
+
+int comparador_texto(const char *text, const char *termo){
+  char min_text[256], min_termo[256];
+  int i;
+  for(i=0; text[i]!='\0' && i < 255; i++){
+    min_text[i] = (char)tolower((unsigned char)text[i]);
+  }
+  min_text[i] = '\0';
+  for(i=0; termo[i]!='\0' && i < 255; i++){
+    min_termo[i] = (char)tolower((unsigned char)termo[i]);
+  }
+  min_termo[i] = '\0';
+  if(strstr(min_text, min_termo) != NULL){
+    return 1;
+  }
+  return 0;
 }
