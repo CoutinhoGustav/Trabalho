@@ -93,16 +93,20 @@ void vetor_relatorio(const VetorLivros *v){
         printf("Não há livros registrados\n");
         return;
     }
-    printf("Selecione qual opção deseja:\n1-Quantidade total de livros. 2-Quantidade por categoria. 3-Livro mais antigo e mais recente.\n-Qualquer outra opção levara ao menu inicial-\n");
-    int opcao;
-    scanf("%d", &opcao);
+    printf("---Relatorios---\n");
+    printf("1-Quantidade total de livros.\n");
+    printf("2-Quantidade por categoria.\n");
+    printf("3-Livro mais antigo e mais recente.\n");
+    printf("-Qualquer outra opção levara ao menu inicial-\n");
+    printf("Escolha uma opcao: \n");
+    int opcao = getchar();
     clear_input_buffer();
     switch(opcao){
-        case 1:{
+        case '1':{
             printf("Total de livros: %d\n", v->tamanho);
         break;
         }
-        case 2:{
+        case '2':{
             int i;
             for(i =0; i< v->tamanho; i++){
                 int contei =0, j;
@@ -126,7 +130,7 @@ void vetor_relatorio(const VetorLivros *v){
         break;
         }
 
-        case 3:{
+        case '3':{
             int livro_antigo = 0, livro_recente = 0, i;
             for(i=0; i<v->tamanho; i++){
                 if(v->dados[i].ano < v->dados[livro_antigo].ano){
