@@ -177,6 +177,25 @@ static void salvar_dados(const VetorLivros *v) {
   press_any_key_to_continue();
 }
 
+static void carregar_dados(VetorLivros *v){
+  printf("Deseja carregar do arquivo .txt(1) ou .dat(2)?\n");
+      char resp = getchar();
+      clear_input_buffer();
+      if (resp == '1') {
+        vetor_destruir(v);
+        vetor_inicializar(v);
+        carregar_dados_texto(v, "livros.txt");
+      }
+      else if (resp == '2'){
+        vetor_destruir(v);
+        vetor_inicializar(v);
+        carregar_dados_binario(v, "livros.dat");
+      }
+      else{
+        printf("Opção digitada inválida\n");
+      }
+      press_any_key_to_continue();
+}
 int main(void) {
   VetorLivros biblioteca;
   vetor_inicializar(&biblioteca);
@@ -191,7 +210,10 @@ int main(void) {
     printf("3. Buscar livros\n");
     printf("4. Remover livro por ID\n");
     printf("5. Salvar dados em arquivo texto (livros.txt)\n");
-    printf("6. Sair\n");
+    printf("6. Salvar dados em arquivo binário (livros.dat)\n");
+    printf("7. Carregar dados de arquivo\n");
+    printf("8. Gerar relatórios\n");
+    printf("9. Sair\n");
     printf("Escolha uma opcao: ");
     char escolha = getchar();
     clear_input_buffer();
@@ -212,6 +234,18 @@ int main(void) {
       salvar_dados(&biblioteca);
       break;
     case '6':
+      salvar_dados_binario(&biblioteca, "livros.dat");
+      press_any_key_to_continue();
+      break;
+    case '7':{
+      carregar_dados(&biblioteca);
+      break;
+    }
+    case '8':
+      vetor_relatorio(&biblioteca);
+      press_any_key_to_continue();
+      break;
+    case '9':
       printf("Deseja salvar antes de sair? (s/n): ");
       char resp = getchar();
       clear_input_buffer();
