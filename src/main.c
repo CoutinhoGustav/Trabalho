@@ -10,6 +10,7 @@
 // ===Função auxiliar  ===
 
 static int id_ja_existe(const VetorLivros *v, int id);
+static int inteiro_valido(const char *s);
 
 // === FUNÇÕES DO MENU PRINCIPAL ===
 
@@ -19,6 +20,8 @@ static void buscar_livros(const VetorLivros *v);
 static void remover_livro(VetorLivros *v);
 static void salvar_dados(const VetorLivros *v);
 static void carregar_dados(VetorLivros *v);
+
+//FUNÇÃO PRINCIPAL
 
 //inicializa a biblioteca, executa loop do menu e libera a memoria ao encerrar
 int main(void) {
@@ -99,7 +102,7 @@ int main(void) {
   return 0;
 }
 
-// ===Função auxiliar para verificar ID duplicado no vetor (retornando 1 para duplicado e 0 se disponivel)===
+// Função auxiliar para verificar ID duplicado no vetor (retornando 1 para duplicado e 0 se disponivel)
 static int id_ja_existe(const VetorLivros *v, int id) {
   for (int i = 0; i < v->tamanho; ++i) {
     if (v->dados[i].id == id)
@@ -108,15 +111,33 @@ static int id_ja_existe(const VetorLivros *v, int id) {
   return 0;
 }
 
+// função auxiliar garante que a entrada do usuario sempre será numero
+static int inteiro_valido(const char *s){
+  int valido = (s[0] != '\0');
+  for (int i = 0; s[i] != '\0'; i++) {
+    if (s[i] < 48 || s[i] > 57) {
+      valido = 0;
+      return valido;
+    }
+  }
+  return valido;
+}
+
 // coleta os dados de um livro que vai ser inserido, valida se o ID ja existe e insere ele no vetor da heap
 static void cadastrar_livro(VetorLivros *v) {
   Livro l;
   char buffer[256];
   printf("\n--- Cadastro de Livro ---\n");
 
-  //usa fgets com atoi para ler inteiros sem deixar \n
+  //usa a função read_line para ler inteiros sem deixar \n
   printf("ID (inteiro): ");
-  fgets(buffer, sizeof(buffer), stdin);
+  read_line(buffer, sizeof(buffer));
+  // garante que o usuario apenas nao apertou enter e que todos os caracteres sao digitos ASCII do 0 ao 9
+  if (!inteiro_valido(buffer)) {
+    printf("ID invalido. Cadastro abortado.\n");
+    press_any_key_to_continue();
+    return;
+  }
   l.id = atoi(buffer);
   if (id_ja_existe(v, l.id)) { //verifica se id já exite, caso exista retorna ao usuario
     printf("ID ja existe. Cadastro abortado.\n");
@@ -130,7 +151,13 @@ static void cadastrar_livro(VetorLivros *v) {
   printf("Autor: ");
   read_line(l.autor, sizeof(l.autor));
   printf("Ano: ");
-  fgets(buffer, sizeof(buffer), stdin); //fgets e atoi para não deixar sujeira no buffer
+  read_line(buffer, sizeof(buffer)); //usa a função read_line para ler inteiros sem deixar \n
+  // garante que o usuario apenas nao apertou enter e que todos os caracteres sao digitos ASCII do 0 ao 9
+  if (!inteiro_valido(buffer)) {
+    printf("Ano invalido. Cadastro abortado.\n");
+    press_any_key_to_continue();
+    return;
+  }
   l.ano = atoi(buffer);
   printf("Categoria: ");
   read_line(l.categoria, sizeof(l.categoria));
@@ -274,7 +301,13 @@ static void remover_livro(VetorLivros *v) {
   }
   char buffer[32];
   printf("Digite o ID do livro a ser removido: ");
-  fgets(buffer, sizeof(buffer), stdin);
+  read_line(buffer, sizeof(buffer)); //usa a função read_line para ler inteiros sem deixar \n
+  // garante que o usuario apenas nao apertou enter e que todos os caracteres sao digitos ASCII do 0 ao 9
+  if (!inteiro_valido(buffer)) {
+    printf("ID invalido. Remocao abortado.\n");
+    press_any_key_to_continue();
+    return;
+  }
   int id = atoi(buffer);
   if (vetor_remover_por_id(v, id)) { //função de remover o livro, tampa o "buraco" na heap deixado por ele, como tambem, retorna se foi um sucesso ou não
     printf("Livro removido com sucesso.\n");
