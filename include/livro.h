@@ -9,7 +9,6 @@
 #ifndef LIVRO_H
 #define LIVRO_H
 
-#include "utils.h"
 
 // Definição da estrutura Livro
 /*
@@ -24,9 +23,18 @@ typedef struct {
     char categoria[50];
 } Livro;
 
-// Funções de manipulação de Livro (esqueleto)
-/* Imprime na tela todos os campos de um livro */
-void imprimir_livro(const Livro *l);
+
+/**
+* @brief Imprime um cabeçalho alinhado com cada coluna
+* @return Nenhum
+*/
 void imprimir_cabecalho(void);
+
+/**
+* @brief Exibe as informações sobre o livro, alinhando e formatado.
+* @param l ponteiro somente para leitura, guarda qual livro sera exibido 
+* @return Nenhum
+*/
+void imprimir_livro(const Livro *l);
 
 #endif // LIVRO_H

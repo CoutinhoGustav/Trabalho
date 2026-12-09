@@ -1,28 +1,34 @@
-# Makefile for Biblioteca
+# Makefile para o Sistema de Gerenciamento de Biblioteca (PC1)
 
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11
+CFLAGS = -Wall -Wextra -std=c11 -I$(INCLUDE_DIR) -MMD -MP
 INCLUDE_DIR = include
 SRC_DIR = src
 OBJ_DIR = obj
 
 SRCS = $(wildcard $(SRC_DIR)/*.c)
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS = $(OBJS:.o=.d)
 
 TARGET = biblioteca
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -I$(INCLUDE_DIR) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
-clean:
-	rm -rf $(OBJ_DIR) $(TARGET)
+run: all
+	./$(TARGET)
 
-.PHONY: all clean
+clean:
+	rm -rf $(OBJ_DIR) $(TARGET) $(TARGET).exe
+
+-include $(DEPS)
+
+.PHONY: all run clean
