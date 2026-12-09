@@ -27,19 +27,50 @@ typedef struct {
 
 /* Funções públicas do módulo vetor */
 // Funções para manipular o vetor
-/* Inicializa o vetor com capacidade inicial e tamanho zero */
+/**
+* @brief Inicializa o vetor com capacidade inicial e tamanho zero
+* @param v Ponteiro que recebe a localização da estrutura dos vetor do livros salvos.
+* @return Não retorna nada.
+*/
 void vetor_inicializar(VetorLivros *v);
-/* Libera a memória alocada pelo vetor */
+/**
+* @brief Libera a memória alocada pelo vetor
+* @param v Ponteiro que recebe a localização da estrutura dos vetor do livros salvos.
+* @return Não retorna nada.
+*/
 void vetor_destruir(VetorLivros *v);
-/* Adiciona um Livro ao vetor; redimensiona se necessário */
+/**
+* @brief Adiciona um Livro ao vetor; redimensiona se necessário 
+* @param v Ponteiro recebe a localização da estruct dos livros salvos.
+* @param l Ponteiro constante recebe a entrada do usuario
+* @return retorna 0 em caso de erro e 1 em caso de sucesso.
+*/
 int vetor_adicionar(VetorLivros *v, const Livro *l);
-/* Remove o Livro com o ID especificado e reorganiza o vetor */
+/**
+* @brief Remove o Livro com o ID especificado e reorganiza o vetor
+* @param v Ponteiro recebe a localização da estruct dos livros salvos.
+* @param id recebe a entrada id do usuario do livro a ser removido
+* @return retorna 0 caso não encontre o livro ou erro e 1 em caso de sucesso.
+*/
 int vetor_remover_por_id(VetorLivros *v, int id);
-/* Ordena o vetor de livros por título (ordem alfabética) */
+/**
+* @brief Ordena o vetor de livros por título (ordem alfabética)
+* @param v Ponteiro recebe a localização da estruct dos livros salvos.
+* @return Nada.
+*/
 void vetor_ordenar_por_titulo(VetorLivros *v);
-/* Ordena o vetor de livros por ano (crescente) */
+/**
+* @brief Ordena o vetor de livros por ano (crescente) 
+* @param v Ponteiro recebe a localização da estruct dos livros salvos.
+* @return Nada.
+*/
 void vetor_ordenar_por_ano(VetorLivros *v);
 
+/**
+* @brief Imprime um tipo de relatorio(Quantidade total de livros, por categoria e o livro mais antigo com o mais novo) dependendo de qual o usuario escolher.
+* @param v Ponteiro constante que recebe a localização dos livros salvos.
+* @return Não retorna nada.
+*/
 void vetor_relatorio(const VetorLivros *v);
 
 #endif // VETOR_H
